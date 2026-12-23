@@ -1,0 +1,589 @@
+/* ==========================================================================
+   Retro OS / Neo-Brutalist Design System & Theme Architecture
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', 'Fira Code', monospace;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-pixel: 'Press Start 2P', 'Pixelify Sans', cursive;
+  --font-pixel-alt: 'Silkscreen', monospace;
+  --font-pixel-arcade: 'Press Start 2P', cursive;
+  --font-pixel-terminal: 'VT323', monospace;
+  --font-pixel-matrix: 'DotGothic16', sans-serif;
+
+  /* Border & Hard Shadow Tokens */
+  --border-width: 3px;
+  --border-dark: #171717;
+  --border-color: #171717;
+  --shadow-hard-x: 5px;
+  --shadow-hard-y: 5px;
+  --shadow-hard: 5px 5px 0px #171717;
+  --shadow-hard-hover: 2px 2px 0px #171717;
+  --shadow-hard-lg: 8px 8px 0px #171717;
+
+  /* 6-Color Palette: Background (#E8E4D4), Text (#171717), Blue (#283D8F), Magenta (#B52D7A), Cyan (#19A9B5), Yellow (#E9C84A) */
+  --bg-canvas: #E8E4D4;
+  --bg-pattern-color: #D6D1BF;
+  --bg-card: #F4F1E6;
+  --bg-card-secondary: #DDD8C7;
+  --bg-tertiary: #DDD8C7;
+  --bg-secondary: #DDD8C7;
+  --bg-header: #171717;
+  --text-header: #E8E4D4;
+
+  --text-primary: #171717;
+  --text-secondary: #3D3D3D;
+  --text-muted: #5C5C5C;
+
+  /* Accent Definitions */
+  --accent-yellow: #E9C84A;
+  --accent-blue: #283D8F;
+  --accent-magenta: #B52D7A;
+  --accent-cyan: #19A9B5;
+
+  /* Aliases & Backward Compatibility */
+  --accent-peach: #B52D7A;
+  --accent-pink: #B52D7A;
+  --accent-mint: #19A9B5;
+  --accent-green: #19A9B5;
+  --accent-violet: #283D8F;
+  --accent-primary: #283D8F;
+
+  /* Glass / Overlay */
+  --glass-bg: rgba(232, 228, 212, 0.95);
+  --glass-border: #171717;
+  --shadow-color: rgba(23, 23, 23, 0.2);
+
+  /* Layout */
+  --container-max-width: 1200px;
+  --header-height: 80px;
+
+  /* Transitions */
+  --transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-normal: 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Retro Dark Theme Override */
+[data-theme='dark'] {
+  --bg-pattern-color: #262626;
+  --bg-canvas: #171717;
+  --bg-card: #222222;
+  --bg-card-secondary: #1A1A1A;
+  --bg-tertiary: #1A1A1A;
+  --bg-secondary: #1A1A1A;
+  --bg-header: #0A0A0A;
+  --text-header: #E8E4D4;
+
+  --text-primary: #E8E4D4;
+  --text-secondary: #C8C4B5;
+  --text-muted: #9E9A8C;
+  --border-dark: #000000;
+  --border-color: #000000;
+  --shadow-hard: 5px 5px 0px #000000;
+  --shadow-hard-hover: 2px 2px 0px #000000;
+  --shadow-hard-lg: 8px 8px 0px #000000;
+
+  --glass-bg: rgba(34, 34, 34, 0.95);
+  --glass-border: #000000;
+}
+
+/* Global Reset & Retro Background Pattern */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Refined 1:1 Crisp Windows XP Pixel Cursor System */
+html,
+body {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='38' viewBox='0 0 12 19' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M0 0h1v17H0zm1 16h2v1H1zm2-1h1v1H3zm1-1h1v1H4zm0 0h1v3H4zm1 3h3v1H5zm3-1h1v1H8zm0-2h1v2H8zm-1-1h1v1H7zm4-2h1v1h-1zm-1-1h1v1h-1zm-1-1h1v1h-1zm-1-1h1v1H9zm-1-1h1v1H8zm-1-1h1v1H7zm-1-1h1v1H6zm-1-1h1v1H5zm-1-1h1v1H4zm-1-1h1v1H3zm-1-1h1v1H2zm-1-1h1v1H1z'/%3E%3Cpath fill='%23FFFFFF' d='M1 1v14h1v-1h1v-1h1v-1h1v3h1v-1h1v-2H5v-1h3v-1H7v-1H6v-1H5v-1H4v-1H3v-1H2v-1H1z'/%3E%3C/svg%3E") 0 0, auto !important;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+.clickable,
+[role="button"],
+.retro-btn,
+.retro-tab,
+.retro-badge,
+.retro-icon-btn,
+.retro-modal-close {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 18 20' shape-rendering='crispEdges'%3E%3Crect x='4' y='0' width='3' height='7' fill='%23000000'/%3E%3Crect x='5' y='1' width='1' height='5' fill='%23FFFFFF'/%3E%3Crect x='8' y='3' width='3' height='5' fill='%23000000'/%3E%3Crect x='9' y='4' width='1' height='3' fill='%23FFFFFF'/%3E%3Crect x='12' y='5' width='3' height='5' fill='%23000000'/%3E%3Crect x='13' y='6' width='1' height='3' fill='%23FFFFFF'/%3E%3Crect x='1' y='7' width='3' height='10' fill='%23000000'/%3E%3Crect x='2' y='8' width='1' height='8' fill='%23FFFFFF'/%3E%3Crect x='4' y='7' width='12' height='11' fill='%23000000'/%3E%3Crect x='5' y='8' width='10' height='9' fill='%23FFFFFF'/%3E%3C/svg%3E") 5 0, pointer !important;
+}
+
+/* Windows XP Pixel Cursor in Dark Mode */
+[data-theme='dark'] html,
+[data-theme='dark'] body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='38' viewBox='0 0 12 19' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M0 0h1v17H0zm1 16h2v1H1zm2-1h1v1H3zm1-1h1v1H4zm0 0h1v3H4zm1 3h3v1H5zm3-1h1v1H8zm0-2h1v2H8zm-1-1h1v1H7zm4-2h1v1h-1zm-1-1h1v1h-1zm-1-1h1v1h-1zm-1-1h1v1H9zm-1-1h1v1H8zm-1-1h1v1H7zm-1-1h1v1H6zm-1-1h1v1H5zm-1-1h1v1H4zm-1-1h1v1H3zm-1-1h1v1H2zm-1-1h1v1H1z'/%3E%3Cpath fill='%23FFFFFF' d='M1 1v14h1v-1h1v-1h1v-1h1v3h1v-1h1v-2H5v-1h3v-1H7v-1H6v-1H5v-1H4v-1H3v-1H2v-1H1z'/%3E%3C/svg%3E") 0 0, auto !important;
+}
+
+[data-theme='dark'] button,
+[data-theme='dark'] a,
+[data-theme='dark'] input,
+[data-theme='dark'] select,
+[data-theme='dark'] textarea,
+[data-theme='dark'] .clickable,
+[data-theme='dark'] [role="button"],
+[data-theme='dark'] .retro-btn,
+[data-theme='dark'] .retro-tab,
+[data-theme='dark'] .retro-badge,
+[data-theme='dark'] .retro-icon-btn,
+[data-theme='dark'] .retro-modal-close {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 18 20' shape-rendering='crispEdges'%3E%3Crect x='4' y='0' width='3' height='7' fill='%23000000'/%3E%3Crect x='5' y='1' width='1' height='5' fill='%23FFFFFF'/%3E%3Crect x='8' y='3' width='3' height='5' fill='%23000000'/%3E%3Crect x='9' y='4' width='1' height='3' fill='%23FFFFFF'/%3E%3Crect x='10' y='4' width='1' height='3' fill='%23FFFFFF'/%3E%3Crect x='1' y='7' width='3' height='10' fill='%23000000'/%3E%3Crect x='2' y='8' width='1' height='8' fill='%23FFFFFF'/%3E%3Crect x='4' y='7' width='12' height='11' fill='%23000000'/%3E%3Crect x='5' y='8' width='10' height='9' fill='%23FFFFFF'/%3E%3C/svg%3E") 5 0, pointer !important;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+  -webkit-font-smoothing: antialiased;
+
+  /* Retro SVG dot background pattern */
+  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='3' cy='3' r='1.2' fill='%23D6D1BF'/%3E%3C/svg%3E");
+  background-size: 24px 24px;
+  background-attachment: fixed;
+}
+
+[data-theme='dark'] body {
+  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='3' cy='3' r='1.2' fill='%23262626'/%3E%3C/svg%3E");
+}
+
+/* Retro Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-card-secondary);
+  border-left: var(--border-width) solid var(--border-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-primary);
+  border: 2px solid var(--bg-card-secondary);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-peach);
+}
+
+/* Typography Defaults */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-heading);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Layout Utilities */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 5rem 0;
+  position: relative;
+}
+
+/* Section Header - Retro Stamp Style */
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1rem;
+  border-radius: 0px;
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #171717;
+  background: var(--accent-yellow);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: 4px 4px 0px var(--border-color);
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Solid Pixel Highlight Text Effect (Zero Gradients) */
+.gradient-text {
+  color: #171717;
+  background: var(--accent-yellow);
+  padding: 0.1em 0.4em;
+  border-radius: 0px;
+  border: 2px solid var(--border-color);
+  display: inline-block;
+  box-shadow: 3px 3px 0px var(--border-color);
+  font-family: var(--font-pixel);
+  font-size: 0.72em;
+  letter-spacing: 0.02em;
+}
+
+/* Retro Window Container Frame Utility (8-Bit Stepped Box) */
+.retro-window {
+  background: var(--bg-card);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: 0px;
+  box-shadow: 5px 5px 0px var(--border-color);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  image-rendering: pixelated;
+}
+
+.retro-window:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px var(--border-color);
+}
+
+/* Retro Window Header / Title Bar */
+.retro-window-header {
+  background: var(--bg-header);
+  color: var(--text-header);
+  padding: 0.65rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: var(--border-width) solid var(--border-color);
+  font-family: var(--font-pixel-alt);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.retro-window-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.retro-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 0px;
+  border: 1.5px solid var(--border-color);
+  display: inline-block;
+}
+
+.dot-red {
+  background: var(--accent-magenta);
+}
+
+.dot-yellow {
+  background: var(--accent-yellow);
+}
+
+.dot-green {
+  background: var(--accent-cyan);
+}
+
+.retro-window-title {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.04em;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+/* Retro Buttons (8-Bit Arcade Style) */
+.retro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0px;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: 4px 4px 0px var(--border-color);
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.retro-btn-yellow {
+  background: var(--accent-yellow);
+  color: #171717;
+}
+
+.retro-btn-magenta,
+.retro-btn-peach {
+  background: var(--accent-magenta);
+  color: #E8E4D4;
+}
+
+.retro-btn-blue {
+  background: var(--accent-blue);
+  color: #E8E4D4;
+}
+
+.retro-btn-cyan {
+  background: var(--accent-cyan);
+  color: #171717;
+}
+
+.retro-btn-dark {
+  background: var(--bg-header);
+  color: var(--text-header);
+}
+
+.retro-btn-light {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.retro-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--border-color);
+}
+
+.retro-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px var(--border-color);
+}
+
+/* Retro Tag Badge */
+.retro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0px;
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  font-weight: 700;
+  background: var(--bg-card-secondary);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  box-shadow: 2px 2px 0px var(--border-color);
+  letter-spacing: 0.03em;
+}
+
+/* Retro Category Tabs (shared across Experience & Education) */
+.retro-tab {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: 3px 3px 0px var(--border-color);
+  transition: all var(--transition-fast);
+}
+
+.retro-tab:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--border-color);
+  background: var(--bg-card-secondary);
+}
+
+.retro-tab.active {
+  background: var(--accent-yellow);
+  color: #171717;
+  box-shadow: 3px 3px 0px var(--border-color);
+}
+
+/* Retro Form Inputs */
+.retro-input {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0px var(--border-color);
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.retro-input:focus {
+  background: var(--bg-card-secondary);
+  box-shadow: 5px 5px 0px var(--accent-yellow);
+  border-color: var(--border-color);
+}
+
+/* Responsive Grid Helpers */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 992px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+}
+
+/* Pixel Font Utility Classes with Calibrated Scaling */
+.font-arcade {
+  font-family: var(--font-pixel-arcade);
+  font-size: 0.72em;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.font-terminal {
+  font-family: var(--font-pixel-terminal);
+  font-size: 1.15em;
+  letter-spacing: 0.03em;
+}
+
+.font-matrix {
+  font-family: var(--font-pixel-matrix);
+}
+
+.font-pixelify {
+  font-family: var(--font-pixel);
+}
+
+/* Retro Active Press Bounce Effect */
+.retro-btn:active,
+.retro-tab:active,
+.retro-icon-btn:active,
+.retro-control-btn:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0px var(--border-color) !important;
+}
+
+/* ==========================================================================
+   Retro Typewriter & Blinking Cursor
+   ========================================================================== */
+.retro-typewriter {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  position: relative;
+  min-height: 1.5em;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.retro-typewriter-prefix {
+  color: var(--accent-magenta);
+  font-weight: 800;
+  margin-right: 0.35rem;
+  user-select: none;
+}
+
+.retro-typewriter-content {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+}
+
+.retro-typewriter-cursor {
+  display: inline-block;
+  margin-left: 3px;
+  color: var(--accent-yellow);
+  line-height: 1;
+  animation: retro-cursor-blink 0.85s step-start infinite;
+  user-select: none;
+  font-weight: 900;
+}
+
+.retro-typewriter-cursor.cursor-block {
+  transform: translateY(-1px);
+  text-shadow: 0 0 6px rgba(233, 200, 74, 0.4);
+}
+
+.retro-typewriter-cursor.cursor-underscore {
+  transform: translateY(2px);
+}
+
+@keyframes retro-cursor-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-typewriter-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
