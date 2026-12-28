@@ -260,12 +260,13 @@ export default function Skills({ skillCategories = [] }) {
               })()}
             </div>
 
-            {/* Mobile Vertical Indented Tech-Tree */}
+            {/* Mobile Collapsible Tech-Tree Accordion */}
             <div className="tree-mobile-layout">
               <button
                 type="button"
                 className={`tree-root-hub mobile-root ${selected.type === 'root' ? 'is-selected' : ''}`}
                 onClick={selectRoot}
+                aria-expanded={selected.type === 'root'}
               >
                 <Sparkles size={15} />
                 <span className="tree-root-title">CORE STACK</span>
@@ -276,6 +277,7 @@ export default function Skills({ skillCategories = [] }) {
                   const meta = BRANCH_META[cat.id] || BRANCH_META.tools;
                   const Icon = meta.icon;
                   const branchOn = isBranchActive(cat.id);
+                  const isOpen = selected.type === 'root' || selected.branchId === cat.id;
                   return (
                     <div
                       key={cat.id}
@@ -286,31 +288,36 @@ export default function Skills({ skillCategories = [] }) {
                         type="button"
                         className={`tree-branch-hub mobile-branch-hub ${selected.type === 'branch' && selected.branchId === cat.id ? 'is-selected' : ''}`}
                         style={{ background: meta.color, color: meta.text }}
+                        aria-expanded={isOpen}
                         onClick={() => selectBranch(cat.id)}
                       >
                         <Icon size={14} />
                         <span className="tree-branch-title">{meta.short}</span>
+                        <span className="mobile-branch-toggle" aria-hidden="true">
+                          {isOpen ? '−' : '+'}
+                        </span>
                       </button>
 
-                      <div className="mobile-leaves-rail">
-                        {cat.skills.map((skill) => {
-                          const on = isSkillActive(cat.id, skill.name);
-                          const isSel = selected.type === 'skill' && selected.skill?.name === skill.name;
-                          return (
-                            <div key={skill.name} className="mobile-leaf-row">
-                              <span className="mobile-branch-tick" aria-hidden="true" />
+                      {isOpen && (
+                        <div className="mobile-leaves-rail">
+                          {cat.skills.map((skill) => {
+                            const on = isSkillActive(cat.id, skill.name);
+                            const isSel = selected.type === 'skill' && selected.skill?.name === skill.name;
+                            return (
                               <button
+                                key={skill.name}
                                 type="button"
                                 className={`tree-leaf-node mobile-leaf ${isSel ? 'is-selected' : ''} ${on ? 'is-on' : 'is-dim'}`}
                                 style={{ '--node-color': meta.color, '--node-text': meta.text }}
                                 onClick={() => selectSkill(cat.id, skill)}
+                                aria-pressed={isSel}
                               >
-                                <span className="tree-leaf-label">{skill.name}</span>
+                                <span className="tree-leaf-label">{shortenSkill(skill.name)}</span>
                               </button>
-                            </div>
-                          );
-                        })}
-                      </div>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
                   );
                 })}
@@ -839,7 +846,7 @@ export default function Skills({ skillCategories = [] }) {
           .mobile-branches {
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            gap: 0.85rem;
           }
 
           .mobile-branch {
@@ -848,7 +855,7 @@ export default function Skills({ skillCategories = [] }) {
           }
 
           .mobile-branch.is-dim .mobile-branch-hub {
-            opacity: 0.5;
+            opacity: 0.65;
           }
 
           .mobile-branch-hub {
@@ -859,31 +866,34 @@ export default function Skills({ skillCategories = [] }) {
             padding: 0.65rem 0.85rem;
           }
 
+          .mobile-branch-toggle {
+            margin-left: auto;
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #171717;
+            color: #E8E4D4;
+            border: 1.5px solid #000000;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 900;
+            line-height: 1;
+          }
+
           .mobile-leaves-rail {
-            margin-left: 16px;
-            padding-left: 0;
-            padding-top: 0.6rem;
+            margin-left: 14px;
+            padding: 0.7rem 0 0.15rem 0.85rem;
             border-left: 3px solid var(--wire-color);
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
             gap: 0.45rem;
           }
 
-          .mobile-leaf-row {
-            display: flex;
-            align-items: center;
-          }
-
-          .mobile-branch-tick {
-            width: 14px;
-            height: 3px;
-            background: var(--wire-color);
-            flex-shrink: 0;
-          }
-
           .mobile-leaf {
-            flex: 1;
-            font-size: 0.82rem;
+            padding: 0.36rem 0.65rem;
+            font-size: 0.78rem;
           }
 
           .tree-readout-bar {
