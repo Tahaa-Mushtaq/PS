@@ -40,7 +40,7 @@ export default function DocumentModal({ isOpen, onClose, documents = [], email }
     >
       <div className="retro-window doc-modal-window" onClick={(e) => e.stopPropagation()}>
         {/* Retro Window Header */}
-        <div className="retro-window-header">
+        <div className="retro-window-header doc-modal-header">
           <div className="retro-window-dots">
             <span className="retro-dot dot-red"></span>
             <span className="retro-dot dot-yellow"></span>
@@ -48,11 +48,13 @@ export default function DocumentModal({ isOpen, onClose, documents = [], email }
           </div>
           <span className="retro-window-title">SELECT_DOCUMENT.EXE</span>
           <button
-            className="retro-modal-close"
+            type="button"
+            className="doc-modal-close"
             onClick={handleClose}
             aria-label="Close document selector"
+            title="Close"
           >
-            <X size={16} />
+            <X size={18} strokeWidth={3} />
           </button>
         </div>
 
@@ -157,6 +159,14 @@ export default function DocumentModal({ isOpen, onClose, documents = [], email }
             </a>
             .
           </span>
+          <button
+            type="button"
+            className="retro-btn retro-btn-dark doc-footer-close-btn"
+            onClick={handleClose}
+          >
+            <X size={14} />
+            <span>CLOSE</span>
+          </button>
         </div>
       </div>
 
@@ -186,6 +196,37 @@ export default function DocumentModal({ isOpen, onClose, documents = [], email }
         .doc-modal-window:hover {
           transform: none;
           box-shadow: 5px 5px 0px var(--border-color);
+        }
+
+        .doc-modal-header {
+          position: sticky;
+          top: 0;
+          z-index: 5;
+        }
+
+        .doc-modal-close {
+          width: 32px;
+          height: 32px;
+          flex-shrink: 0;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--accent-magenta);
+          color: #E8E4D4;
+          border: 2px solid var(--border-color);
+          box-shadow: 2px 2px 0px #000000;
+          cursor: pointer;
+          transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .doc-modal-close:hover {
+          transform: translate(-1px, -1px);
+          box-shadow: 3px 3px 0px #000000;
+        }
+
+        .doc-modal-close:active {
+          transform: translate(1px, 1px);
+          box-shadow: 1px 1px 0px #000000;
         }
 
         .doc-modal-body {
@@ -337,7 +378,18 @@ export default function DocumentModal({ isOpen, onClose, documents = [], email }
           padding: 1rem 1.75rem;
           background: var(--bg-card-secondary);
           border-top: var(--border-width) solid var(--border-color);
-          text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          flex-wrap: wrap;
+        }
+
+        .doc-footer-close-btn {
+          padding: 0.48rem 0.9rem;
+          font-size: 0.56rem;
+          gap: 0.35rem;
+          flex-shrink: 0;
         }
 
         .doc-footer-note {
@@ -362,11 +414,27 @@ export default function DocumentModal({ isOpen, onClose, documents = [], email }
         }
 
         @media (max-width: 680px) {
+          .doc-modal-backdrop {
+            padding: 0.85rem;
+          }
+          .doc-modal-close {
+            width: 38px;
+            height: 38px;
+          }
           .doc-cards-grid {
             grid-template-columns: 1fr;
           }
           .doc-modal-body {
             padding: 1.25rem;
+          }
+          .doc-modal-footer {
+            padding: 0.9rem 1.25rem;
+            flex-direction: column;
+            align-items: stretch;
+            text-align: center;
+          }
+          .doc-footer-close-btn {
+            width: 100%;
           }
         }
       `}</style>
