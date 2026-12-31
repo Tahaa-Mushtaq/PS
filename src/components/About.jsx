@@ -79,24 +79,25 @@ export default function About({ personalInfo, stats }) {
           </div>
         </div>
 
-        {/* Core Values Cards */}
-        <div className="values-container">
-          <h3 className="values-title">CORE PRINCIPLES</h3>
-          <div className="grid-3">
+        {/* Slim Core Principles Strip */}
+        <div className="retro-window principles-strip">
+          <div className="retro-window-header">
+            <div className="retro-window-dots">
+              <span className="retro-dot dot-red"></span>
+              <span className="retro-dot dot-yellow"></span>
+              <span className="retro-dot dot-green"></span>
+            </div>
+            <span className="retro-window-title">CORE_PRINCIPLES.SYS</span>
+          </div>
+          <div className="principles-grid">
             {coreValues.map((value, idx) => (
-              <div key={idx} className="retro-window value-window">
-                <div className="retro-window-header">
-                  <div className="retro-window-dots">
-                    <span className="retro-dot dot-red"></span>
-                    <span className="retro-dot dot-yellow"></span>
-                    <span className="retro-dot dot-green"></span>
-                  </div>
-                  <span className="retro-window-title">PRINCIPLE_0{idx + 1}</span>
+              <div key={idx} className="principle-item">
+                <div className={`principle-icon-box icon-accent-${idx}`}>
+                  {value.icon}
                 </div>
-                <div className="value-body">
-                  <div className="value-icon-box">{value.icon}</div>
-                  <h4 className="value-card-title">{value.title}</h4>
-                  <p className="value-card-desc">{value.description}</p>
+                <div className="principle-copy">
+                  <h4 className="principle-title">{value.title}</h4>
+                  <p className="principle-desc">{value.description}</p>
                 </div>
               </div>
             ))}
@@ -108,8 +109,8 @@ export default function About({ personalInfo, stats }) {
         .about-grid {
           display: grid;
           grid-template-columns: 1.4fr 1fr;
-          gap: 2rem;
-          margin-bottom: 4rem;
+          gap: 1.5rem;
+          margin-bottom: 1.5rem;
         }
 
         .about-text-window {
@@ -186,57 +187,84 @@ export default function About({ personalInfo, stats }) {
           letter-spacing: 0.03em;
         }
 
-        .values-container {
-          margin-top: 3.5rem;
+        .principles-strip:hover {
+          transform: none;
+          box-shadow: 5px 5px 0px var(--border-color);
         }
 
-        .values-title {
-          font-size: 1.6rem;
-          font-weight: 800;
-          text-align: center;
-          margin-bottom: 2rem;
-          text-transform: uppercase;
+        .principles-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
         }
 
-        .value-window {
+        .principle-item {
           display: flex;
-          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.9rem;
+          padding: 1.2rem 1.35rem;
         }
 
-        .value-body {
-          padding: 1.75rem;
+        .principle-item + .principle-item {
+          border-left: 2px dashed var(--border-color);
         }
 
-        .value-icon-box {
-          width: 46px;
-          height: 46px;
-          border-radius: 10px;
-          background: var(--accent-peach);
+        .principle-icon-box {
+          width: 38px;
+          height: 38px;
+          flex-shrink: 0;
           border: 2px solid var(--border-color);
-          box-shadow: 3px 3px 0px var(--border-color);
-          color: var(--text-primary);
+          box-shadow: 2px 2px 0px var(--border-color);
           display: flex;
           align-items: center;
           justify-content: center;
-          margin-bottom: 1.25rem;
         }
 
-        .value-card-title {
-          font-size: 1.2rem;
+        .principle-icon-box.icon-accent-0 {
+          background: var(--accent-yellow);
+          color: #171717;
+        }
+
+        .principle-icon-box.icon-accent-1 {
+          background: var(--accent-cyan);
+          color: #171717;
+        }
+
+        .principle-icon-box.icon-accent-2 {
+          background: var(--accent-magenta);
+          color: #E8E4D4;
+        }
+
+        .principle-copy {
+          min-width: 0;
+        }
+
+        .principle-title {
+          font-size: 0.95rem;
           font-weight: 800;
-          margin-bottom: 0.5rem;
+          margin-bottom: 0.25rem;
           text-transform: uppercase;
         }
 
-        .value-card-desc {
-          font-size: 0.95rem;
+        .principle-desc {
+          font-size: 0.85rem;
           color: var(--text-secondary);
-          line-height: 1.6;
+          line-height: 1.45;
+          margin: 0;
         }
 
         @media (max-width: 992px) {
           .about-grid {
             grid-template-columns: 1fr;
+          }
+          .principles-grid {
+            grid-template-columns: 1fr;
+          }
+          .principle-item + .principle-item {
+            border-left: none;
+            border-top: 2px dashed var(--border-color);
+          }
+          .principle-item {
+            padding: 1rem 1.15rem;
           }
         }
       `}</style>

@@ -8,6 +8,7 @@ import Experience from './components/Experience';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import BackToTop from './components/BackToTop';
 import { portfolioData } from './data/portfolioData';
 
 export default function App() {
@@ -48,6 +49,7 @@ export default function App() {
         <Contact personalInfo={portfolioData.personalInfo} />
       </main>
       <Footer personalInfo={portfolioData.personalInfo} />
+      <BackToTop />
     </div>
   );
 }

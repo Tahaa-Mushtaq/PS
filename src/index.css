@@ -217,15 +217,16 @@ button {
 }
 
 .section {
-  padding: 5rem 0;
+  padding: 3.25rem 0;
   position: relative;
+  scroll-margin-top: calc(var(--header-height) - 10px);
 }
 
 /* Section Header - Retro Stamp Style */
 .section-header {
   text-align: center;
   max-width: 700px;
-  margin: 0 auto 3.5rem auto;
+  margin: 0 auto 2rem auto;
 }
 
 .section-tag {
@@ -491,7 +492,11 @@ button {
   }
 
   .section {
-    padding: 3.5rem 0;
+    padding: 2.35rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 1.5rem;
   }
 }
 
