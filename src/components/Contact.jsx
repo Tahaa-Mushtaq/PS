@@ -127,11 +127,11 @@ export default function Contact({ personalInfo }) {
               <div className="info-list">
                 <div className="info-item">
                   <div className="info-icon-box"><Mail size={18} /></div>
-                  <div>
+                  <div className="info-content">
                     <div className="info-label">DIRECT EMAIL</div>
                     <div className="info-value-row">
-                      <a href={`mailto:${personalInfo.email}`} className="info-value">{personalInfo.email}</a>
-                      <button onClick={handleCopyEmail} className="retro-btn retro-btn-peach copy-btn" title="Copy email">
+                      <a href={`mailto:${personalInfo.email}`} className="info-value info-email">{personalInfo.email}</a>
+                      <button type="button" onClick={handleCopyEmail} className="retro-btn retro-btn-peach copy-btn" title="Copy email">
                         {copiedEmail ? <Check size={14} /> : 'COPY'}
                       </button>
                     </div>
@@ -140,7 +140,7 @@ export default function Contact({ personalInfo }) {
 
                 <div className="info-item">
                   <div className="info-icon-box"><MapPin size={18} /></div>
-                  <div>
+                  <div className="info-content">
                     <div className="info-label">PRIMARY LOCATION</div>
                     <div className="info-value">{personalInfo.location}</div>
                   </div>
@@ -339,6 +339,11 @@ export default function Contact({ personalInfo }) {
           flex-shrink: 0;
         }
 
+        .info-content {
+          flex: 1;
+          min-width: 0;
+        }
+
         .info-label {
           font-family: var(--font-pixel);
           font-size: 0.58rem;
@@ -346,25 +351,34 @@ export default function Contact({ personalInfo }) {
           color: var(--text-muted);
           text-transform: uppercase;
           letter-spacing: 0.03em;
+          margin-bottom: 0.2rem;
         }
 
         .info-value-row {
           display: flex;
           align-items: center;
-          gap: 0.75rem;
+          flex-wrap: wrap;
+          gap: 0.5rem 0.65rem;
         }
 
         .info-value {
           font-size: 0.95rem;
           font-weight: 700;
           color: var(--text-primary);
+          line-height: 1.4;
+        }
+
+        .info-email {
+          overflow-wrap: anywhere;
+          word-break: break-word;
         }
 
         .copy-btn {
-          padding: 0.2rem 0.6rem;
-          font-size: 0.58rem;
+          padding: 0.25rem 0.6rem;
+          font-size: 0.54rem;
           border-radius: 0px;
           font-family: var(--font-pixel);
+          flex-shrink: 0;
         }
 
         .contact-socials {
@@ -384,8 +398,8 @@ export default function Contact({ personalInfo }) {
 
         .social-links-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 0.75rem;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 0.65rem;
         }
 
         .retro-social-card {
@@ -393,16 +407,21 @@ export default function Contact({ personalInfo }) {
           align-items: center;
           justify-content: center;
           gap: 0.4rem;
-          padding: 0.6rem;
+          padding: 0.6rem 0.5rem;
+          min-width: 0;
           border-radius: 0px;
           background: var(--bg-card-secondary);
           border: 2px solid var(--border-color);
           box-shadow: 2px 2px 0px var(--border-color);
           font-family: var(--font-pixel);
-          font-size: 0.62rem;
+          font-size: 0.56rem;
           font-weight: 700;
           color: var(--text-primary);
           transition: all var(--transition-fast);
+        }
+
+        .retro-social-card svg {
+          flex-shrink: 0;
         }
 
         .retro-social-card:hover {
@@ -442,6 +461,28 @@ export default function Contact({ personalInfo }) {
         @media (max-width: 992px) {
           .contact-grid {
             grid-template-columns: 1fr;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .contact-window-body {
+            padding: 1.25rem;
+          }
+          .contact-card-desc {
+            margin-bottom: 1.5rem;
+          }
+          .info-list {
+            margin-bottom: 1.5rem;
+          }
+          .info-value {
+            font-size: 0.88rem;
+          }
+          .social-links-grid {
+            grid-template-columns: 1fr;
+          }
+          .retro-social-card {
+            padding: 0.65rem 0.75rem;
+            font-size: 0.6rem;
           }
         }
       `}</style>
